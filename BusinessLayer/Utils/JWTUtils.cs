@@ -31,13 +31,14 @@ namespace BusinessLayer.Utils
             {
                 new Claim(ClaimTypes.Name, user.FullName),
                 new Claim("UserId", user.UserId.ToString()),
-                new Claim("RoleId", role.ToString()),
+                new Claim("RoleId", role),
+                new Claim(ClaimTypes.Role, role)
             };
             var token = new JwtSecurityToken(
                 configuration["Jwt:Issuer"],
                 configuration["Jwt:Audience"],
                 claims: claims,
-                expires: DateTime.Now.AddDays(30),
+                expires: DateTime.Now.AddMinutes(1),
                 signingCredentials: credentials);
 
             return new JwtSecurityTokenHandler().WriteToken(token);

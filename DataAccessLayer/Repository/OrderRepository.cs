@@ -16,5 +16,14 @@ namespace DataAccessLayer.Repository
         {
             _dbContext = dbContext;
         }
+
+        public async Task<List<Order>> GetAllAsync()
+        {
+            var orders = await _dbContext.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderDetails)
+                .ToListAsync();
+            return orders;
+        }
     }
 }
